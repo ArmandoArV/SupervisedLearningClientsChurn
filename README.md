@@ -8,21 +8,27 @@ supervisada, aplicando el flujo completo del curso: EDA → preprocesamiento →
 modelamiento → evaluación con validación cruzada y métricas → manejo de clases
 desbalanceadas.
 
+**Pregunta de investigación principal:** ¿qué variables sociodemográficas,
+contractuales y de servicios contratados están más asociadas a la fuga de
+clientes en una empresa de telecomunicaciones, y qué modelo de clasificación
+supervisada logra el mejor desempeño predictivo una vez abordado el
+desbalance de clases?
+
 ## Contenido
 
 - **`main.ipynb`** — Notebook principal con el análisis completo (con outputs).
 - **`build_notebook.py`** — Script que genera `main.ipynb` celda por celda.
 - **`requirements.txt`** — Dependencias de Python.
 
-## Datasets
+## Dataset
 
-Se descargan automáticamente con [`kagglehub`](https://github.com/Kaggle/kagglehub)
-(cacheados localmente tras la primera ejecución):
+Se trabaja con un **único** dataset, descargado automáticamente con
+[`kagglehub`](https://github.com/Kaggle/kagglehub) (cacheado localmente tras
+la primera ejecución):
 
-| Dataset | Kaggle ID | Rol |
-|---------|-----------|-----|
-| Customer Churn | `muhammadshahidazeem/customer-churn-dataset` | Principal (train/test provisto) |
-| Telco Customer Churn | `blastchar/telco-customer-churn` | Secundario (features ricas + desbalance) |
+| Dataset | Kaggle ID | Filas | Rol |
+|---------|-----------|-------|-----|
+| Telco Customer Churn (IBM) | `yeanzc/telco-customer-churn-ibm-dataset` | 7 043 | Único — features demográficas, contractuales, de servicios, CLTV y motivo de fuga |
 
 ## Modelos y técnicas
 
@@ -52,7 +58,3 @@ jupyter nbconvert --to notebook --execute --inplace \
 # opción B: abrir de forma interactiva
 jupyter lab main.ipynb
 ```
-
-> **Nota:** el dataset principal tiene cientos de miles de filas; el notebook
-> entrena sobre una submuestra estratificada (`SAMPLE_SIZE`) para acotar el
-> tiempo de cómputo. Ajusta esa constante en la celda de configuración.
